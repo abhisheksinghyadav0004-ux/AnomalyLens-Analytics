@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnomalyLens Analytics</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h2>AnomalyLens Analytics</h2>
+        <p>CSV Data Quality & Anomaly Detection Dashboard</p>
+      </div>
+
+      <nav>
+        <a href="#upload">Upload</a>
+        <a href="#overview">Overview</a>
+        <a href="#anomalies">Anomalies</a>
+        <a href="#report">Report</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="upload">
+        <div class="hero-content">
+          <span class="tag">Data Investigation Tool</span>
+          <h1>Find Hidden Problems Inside Your Dataset.</h1>
+          <p>
+            Upload any CSV file and detect missing values, duplicate records,
+            numeric outliers, category imbalance, suspicious rows, and data
+            quality risks before making decisions.
+          </p>
+
+          <div class="credit">
+            <span>Designed & Developed by</span>
+            <strong>Abhishek Yadav</strong>
+          </div>
+        </div>
+
+        <div class="upload-card">
+          <h3>Upload Dataset</h3>
+          <p>Select a CSV file to start automatic data quality analysis.</p>
+
+          <label for="csvFile" class="upload-box">
+            <input type="file" id="csvFile" accept=".csv" />
+            <span>Choose CSV File</span>
+            <small id="fileName">No file selected</small>
+          </label>
+
+          <button id="analyzeBtn" type="button">Analyze Dataset</button>
+        </div>
+      </section>
+
+      <section class="metrics" id="overview">
+        <div class="metric-card">
+          <span id="rowCount">0</span>
+          <p>Total Rows</p>
+        </div>
+
+        <div class="metric-card">
+          <span id="columnCount">0</span>
+          <p>Total Columns</p>
+        </div>
+
+        <div class="metric-card">
+          <span id="healthScore">--</span>
+          <p>Data Health Score</p>
+        </div>
+
+        <div class="metric-card">
+          <span id="riskLevel">Not Analyzed</span>
+          <p>Risk Level</p>
+        </div>
+      </section>
+      <section class="rate-panel">
+  <h3>Data Quality Rates</h3>
+
+  <div class="rate-grid">
+    <div class="rate-item">
+      <span id="missingRateValue">0%</span>
+      <p>Missing Rate</p>
+    </div>
+
+    <div class="rate-item">
+      <span id="duplicateRateValue">0%</span>
+      <p>Duplicate Rate</p>
+    </div>
+
+    <div class="rate-item">
+      <span id="outlierRateValue">0%</span>
+      <p>Outlier Rate</p>
+    </div>
+
+    <div class="rate-item">
+      <span id="imbalanceCountValue">0</span>
+      <p>Imbalance Count</p>
+    </div>
+  </div>
+</section>
+
+<section class="priority-panel">
+  <h3>Anomaly Priority Summary</h3>
+
+  <div class="priority-grid">
+    <div class="priority-item high-priority">
+      <span id="highIssueValue">0</span>
+      <p>High Issues</p>
+    </div>
+
+    <div class="priority-item medium-priority">
+      <span id="mediumIssueValue">0</span>
+      <p>Medium Issues</p>
+    </div>
+
+    <div class="priority-item low-priority">
+      <span id="lowIssueValue">0</span>
+      <p>Low Issues</p>
+    </div>
+
+    <div class="priority-item total-priority">
+      <span id="totalIssueValue">0</span>
+      <p>Total Anomalies</p>
+    </div>
+  </div>
+</section>
+<section class="score-panel">
+  <h3>Health Score Explanation</h3>
+
+  <div class="score-grid">
+    <div class="score-item">
+      <span>100</span>
+      <p>Base Score</p>
+    </div>
+
+    <div class="score-item penalty">
+      <span id="missingPenaltyValue">-0</span>
+      <p>Missing Penalty</p>
+    </div>
+
+    <div class="score-item penalty">
+      <span id="duplicatePenaltyValue">-0</span>
+      <p>Duplicate Penalty</p>
+    </div>
+
+    <div class="score-item penalty">
+      <span id="outlierPenaltyValue">-0</span>
+      <p>Outlier Penalty</p>
+    </div>
+
+    <div class="score-item penalty">
+      <span id="imbalancePenaltyValue">-0</span>
+      <p>Imbalance Penalty</p>
+    </div>
+
+    <div class="score-item final-score">
+      <span id="finalScoreValue">--</span>
+      <p>Final Score</p>
+    </div>
+  </div>
+</section>
+
+<section class="column-panel">
+  <div class="section-head">
+    <div>
+      <h3>Column Intelligence</h3>
+      <p>Automatic column-level profiling with type, missing values, unique count, and numeric summary.</p>
+    </div>
+  </div>
+
+  <div id="columnIntelList" class="column-intel-list">
+    <p class="empty-text">Upload and analyze a CSV file to view column intelligence.</p>
+  </div>
+</section>
+
+<section class="chart-panel">
+  <div class="section-head">
+    <div>
+      <h3>Visual Data Lens</h3>
+      <p>Select any column to generate a quick visual distribution.</p>
+    </div>
+
+    <select id="chartColumnSelect">
+      <option value="">Select column</option>
+    </select>
+  </div>
+
+  <p id="chartSummary" class="chart-summary">No chart generated yet.</p>
+
+  <div id="barChart" class="bar-chart">
+    <p class="empty-text">Analyze a dataset to generate chart.</p>
+  </div>
+</section>
+
+      <section class="insight-grid">
+        <div class="panel">
+          <h3>Dataset Summary</h3>
+          <div id="summaryList" class="summary-list">
+            <p class="empty-text">Upload a CSV file to view dataset summary.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Quality Signals</h3>
+          <div id="signalList" class="signal-list">
+            <p class="empty-text">No quality signals generated yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="anomalies">
+        <div class="section-head">
+          <div>
+            <h3>Anomaly Report</h3>
+            <p>Detected data issues with severity and explanation.</p>
+          </div>
+
+          <div class="actions">
+            <button id="copyReportBtn" type="button">Copy Report</button>
+            <button id="downloadReportBtn" type="button">Download Report</button>
+            <button id="clearBtn" type="button" class="danger">Clear</button>
+          </div>
+        </div>
+
+        <div id="anomalyList" class="anomaly-list">
+          <p class="empty-text">No anomalies detected yet.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="report">
+        <h3>Data Preview</h3>
+        <div class="table-wrap">
+          <table id="previewTable">
+            <thead></thead>
+            <tbody>
+              <tr>
+                <td>Upload a CSV file to preview data.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
